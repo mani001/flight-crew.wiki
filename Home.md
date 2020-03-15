@@ -72,4 +72,4 @@ Schedule Manager – Starts the simulation components, based on simulation compo
 
 ## References
 1.	Flight data from US Bureau of Transportation Statistics, https://www.transtats.bts.gov/DL_SelectFields.asp
-2.	
+2.	Consideration of Passenger Interactions for the Prediction of Aircraft Boarding Time, https://pdfs.semanticscholar.org/ae0a/5bc5bdf44ccd54ac281da445f56b02f626ab.pdf
