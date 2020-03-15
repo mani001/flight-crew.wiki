@@ -1,29 +1,74 @@
-The goal of this open source project is to use the flights to create Pairings, assign Pilots and FAs to Pairing and simulate flight operations. Develop a legality rule engine to identify if a Pilot or FA is legal to in the Pairing or not. Use the generated labeled data to develop a machine learning model to predict if a Pilot or FA is legal to be in the Pairing or not.
+# About the Project
+This open source project is to use the flights to create Rotations, assign Pilots and Flight Attendants (FAs) to Rotation/Activity and create Schedule. Develop a Legality Rule Engine to identify if a Pilot or FA is legal to be part of Schedule or not. Simulate flight operations and make change to the schedule. For each change in Schedule check if the Pilot or FA is legal to be in the schedule or not. Store all the data used in the schedule and label if it passed legality or not. Use the generated labeled data to develop a machine learning model to predict if a Pilot or FA is legal to be in the Schedule or not without using the Legality Rule Engine.
 
-# Following are requirements
-1. Use the flight data to create Pairings for a month for a given carrier code (DL, UA, etc.)
-2. Create separate Pairings for Pilots and FAs.
-3. Based on the carrier, identify number of Pilots Flight Attendants working and use the information to assign the Pairing.
-4. Use the Pairing rules to build the pairing
+## Short-term Goals
+1.	Create Python packages with simple rules, create schedule, run simulation and collect data. Use the collected data to run Machine learning to predict the legality of FA/Pilot.
+2.	Design the packages in such a way it can grow on its own to create an ecosystem of components that can help flight crew domain. (Separate Schedule building, Simulation, and ML in its own package)
+3.	
+## Long-term Goals
+1.	Grow the open source community and add more features to the package.
+2.	Get funding and host conference/user groups to educate others about the project.
 
+# Functional Requirements
+1.	Use the flight data to create Rotations for a month for a given carrier code (DL, UA, etc.)
+2.	Create separate Rotations for Pilots and FAs.
+3.	Based on the carrier, identify number of Pilots FAs working for that carrier and use the information to assign the Rotation.
+4.	Use the Rotation rules to build the rotations
+5.	Use the Activity rules to build the activities.
+6.	Use Rotation and Activity rules to create Schedule for Employees
+7.	Use simulation components to simulate flight operations, and FA/Pilot life changes like Sick, Injury etc., to change the Schedule, check legality and store the result. Store all the data that are used to identify if FA/Pilot is legal. These labeled data will be used to develop the ML Model.
+
+ 
 ## Design
-Following are individual components that can be designed and developed independently
+Following are individual components that can be designed and developed independently.
+ 
+### Build Components 
+Following components are used to build the Rotations for a given month, carrier, flights, etc.
+ 
+Rotation Builder – For a given set of flights, carrier, number of employees, build Pilot and FA Rotations to cover all the flights. Rotation Builder uses Rotation rule engine to build the Rotations. Rotation Builder is pluggable component, that can be changed based on different set of rules.
+Rotation Rule Engine – Set of rules used to build the Rotations. Rules are read from a text file.
+Activity Builder – Build various activities for a given month
+Activity Rule Engine – Set of rules used to build Activities. Rules are read from a text file.
+ 
+### Assignment Components
+Rotation Assignment Rule Engine – Set of rules used to assign Pilots and FAs to Rotations
+Activity Assignment Rule Engine – Set of rules used to assign activities to employees.
+Schedule Builder– Uses Rotation Assignment Rules and Activity Assignment Rules to create Pilot and FA Schedule.
+ 
+All the above components are used to build Pilot and FA schedule for a given month.
+ 
+### Data Components
+Data Access Component – Stores the data into S3, RDBMS, etc.
 
-## Paring Components
-Pairing Builder – For a given set of flights, carrier, number of employees, build Pilot and Flight Attendant Pairings to cover all the flights. Pairing Builder uses Pairing rule engine to build the pairings. Pairing Builder is pluggable component, that can be changed based on different set of rules.
-Pairing Rule Engine – Set of rules used to build the Pairings.
+### Legality Rule Components
+FA Legality Rule Engine – Implement FAA rules, these rules are used to check the legality of FA and tells if an FA is valid to be on a Rotation or not.
+Pilot Legality Rule Engine – Implement FAA rules, these rules are used to check the legality of Pilot and tells if a Pilot is valid to be on a Rotation or not.
 
-## Assignment Components
-Pairing Assigner – Uses assignment rules to assign Pilots and Flight Attendants to Pairing
-Assignment Rule Engine – Set of rules used to assign Pilots and Flight Attendants to Pairings. 
+### Simulation Components 
+These components run the simulation that are used to simulate real-world operational behavior of flights (delay, cancel, etc.) and Pilots/FAs life (sick, on job injury, late arrival, etc.)  assigned to Schedule.
+Flight Operation Simulator – It uses the on-time arrival, various delay data from the flights and uses it to simulate flight operation like flight departing and arriving at the correct time, delay, etc. 
+Pilot Life Simulator – This component simulates day-today life of a Pilot that can be used to simulate changes in Pilot schedule that can be used to check the legality of the pilot. 
+FA Life Simulator - This component simulates day-today life of a FA that can be used to simulate changes in FA schedule. This can be used to check the legality of the FA. 
+Schedule Manager – Starts the simulation components, based on simulation component response changes the Schedule, performs legality check and uses DB to store the result. 
 
-## Simulation Components
-Flight Operation Simulator – It uses the on-time arrival, various delay data from the flights and uses it to simulate flight operations
-Pilot Scheduler - 
+## Component Interactions & Processing Steps
+1.	For a given Flights, Rotation Builder builds Rotations and Activity Builder builds activities using Rotation and Activity Rule Engine components. 
+2.	Using Data Access Component store the Rotations and Activities.
+3.	Schedule Builder uses Rotation and Activity Assignment Rule components to assign Schedule to Pilots and FAs.
 
-## Technical requirements
-1.	Name of the project flightCrewPy
-2.	Each of the above component in its own package
+ 
+## Other Requirements/Ideas
+1.	Use Python for developing the framework and application 
+2.	Name of the project flightCrewPy, we’ll use standard Python libraries like numphy, pandas, etc., to create an ecosystem of all the components that are needed for flight crew domain.
+3.	For ML we can use any ML tools like scikit learn, tensorflow, etc.
+4.	We’ll separate data generation through simulation and ML model building in two separate packages so that both can be developed independently.
+5.	Each of the above component in the design should be in its own package and can be developed independently. This also helps individual component to grow independently without affecting all other components.
+6.	We’re not building the transactional application. We can use AWS S3 and EC2, without any RDBMS. We can store all the data in S3 and use EC2 for CPU. EC2 will be used to simulate and collect data for Machine Learning (ML) model. For ML training, we can either use EC2 or use AWS SageMaker or some other platform. RDBMS in cloud is expensive and we can avoid using it,
+7.	For the rule components, it can be simple, declarative style specified in a text file. Individual components can read and use it. To start with we can have simple rules and over a period we can keep adding more rules.
+8.	Create domain objects for Rotation, Flight Schedule, etc.
+9.	Create Data access package so that it can read from any data source like S3, RDBMS etc.
+10.	Use automated testing tools to test the code automatically
 
-# Tasks
-1.	Identify Pairing rules
+## References
+1.	Flight data from US Bureau of Transportation Statistics, https://www.transtats.bts.gov/DL_SelectFields.asp
+2.	
