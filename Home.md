@@ -4,7 +4,7 @@ This open source project is to use the flights to create Rotations, assign Pilot
 ## Short-term Goals
 1.	Create Python packages with simple rules, create schedule, run simulation and collect data. Use the collected data to run Machine learning to predict the legality of FA/Pilot.
 2.	Design the packages in such a way it can grow on its own to create an ecosystem of components that can help flight crew domain. (Separate Schedule building, Simulation, and ML in its own package)
-3.	
+
 ## Long-term Goals
 1.	Grow the open source community and add more features to the package.
 2.	Get funding and host conference/user groups to educate others about the project.
