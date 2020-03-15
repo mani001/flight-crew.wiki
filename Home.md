@@ -54,7 +54,8 @@ Schedule Manager – Starts the simulation components, based on simulation compo
 ## Component Interactions & Processing Steps
 1.	For a given Flights, Rotation Builder builds Rotations and Activity Builder builds activities using Rotation and Activity Rule Engine components. 
 2.	Using Data Access Component store the Rotations and Activities.
-3.	Schedule Builder uses Rotation and Activity Assignment Rule components to assign Schedule to Pilots and FAs.
+3.	Schedule Builder uses Rotation and Activity Assignment Rule components and creates Pilot/FA schedules
+4.      Scheduler Manager starts the simulation components, make changes to  Pilot/FA schedules, run Legality Rules, and uses Data Access components to store the schedule along with the schedule is legally valid or not.
 
  
 ## Other Requirements/Ideas
