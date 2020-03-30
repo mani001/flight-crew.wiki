@@ -64,7 +64,7 @@ Schedule Manager – Starts the simulation components, based on simulation compo
 3.	For ML we can use any ML tools like scikit learn, tensorflow, etc.
 4.	We’ll separate data generation through simulation and ML model building in two separate packages so that both can be developed independently.
 5.	Each of the above component in the design should be in its own package and can be developed independently. This also helps individual component to grow independently without affecting all other components.
-6.	We’re not building the transactional application. We can use AWS S3 and EC2, without any RDBMS. We can store all the data in S3 and use EC2 for CPU. EC2 will be used to simulate and collect data for Machine Learning (ML) model. For ML training, we can either use EC2 or use AWS SageMaker or some other platform. RDBMS in cloud is expensive and we can avoid using it,
+6.	We’re not building the transactional application. We can use AWS S3 and EC2, without any RDBMS. We can store all the data in S3 and use EC2 for CPU. EC2 will be used to simulate and collect data for Machine Learning (ML) model. For ML training, we can either use EC2 or use AWS SageMaker or some other platform. RDBMS in cloud is expensive and we can avoid using it. Instead of EC2 we can also use AWS Lamda service to reduce cost.
 7.	For the rule components, it can be simple, declarative style specified in a text file. Individual components can read and use it. To start with we can have simple rules and over a period we can keep adding more rules.
 8.	Create domain objects for Rotation, Flight Schedule, etc.
 9.	Create Data access package so that it can read from any data source like S3, RDBMS etc.
