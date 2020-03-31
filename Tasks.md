@@ -6,7 +6,7 @@ https://www.transtats.bts.gov/Tables.asp?DB_ID=110&DB_Name=Air%20Carrier%20Stati
 
     a. Accept bid month, carrier and create Pilot/FA Rotations
 
-b. Interact with Rotation Rule Engine to get the rules to build the FA/Pilot Rotations
+    b. Interact with Rotation Rule Engine to get the rules to build the FA/Pilot Rotations
 
 3. Design & Implement Rotation Rule Engine to perform following tasks: (Jugunu)
 
