@@ -26,8 +26,11 @@ Following are individual components that can be designed and developed independe
 Following components are used to build the Rotations for a given month, carrier, flights, etc.
  
 Rotation Builder – For a given set of flights, carrier, number of employees, build Pilot and FA Rotations to cover all the flights. Rotation Builder uses Rotation rule engine to build the Rotations. Rotation Builder is pluggable component, that can be changed based on different set of rules.
+
 Rotation Rule Engine – Set of rules used to build the Rotations. Rules are read from a text file.
+
 Activity Builder – Build various activities for a given month
+
 Activity Rule Engine – Set of rules used to build Activities. Rules are read from a text file.
  
 ### Assignment Components
