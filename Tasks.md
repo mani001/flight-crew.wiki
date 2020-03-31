@@ -15,5 +15,8 @@ https://www.transtats.bts.gov/Tables.asp?DB_ID=110&DB_Name=Air%20Carrier%20Stati
 	b. For a given rotation identify if it is valid or not based on the rules. If it is not valid send error explaining the rule failure to the calling component.
 
 4. Review following rules and see if we can add any more rules. We'll keep it simple and add more later. We can use some of these rules in building the Rotation Rule Engine component described in step 3.
+https://github.com/mani001/flight-crew/wiki/Pilot--FAA-rules
+
+https://github.com/mani001/flight-crew/wiki/FA-FAA-Rules
 
 4. Create new AWS account and create three users to give access to them for EC2, S3, and Lamda (Mani)
