@@ -12,7 +12,7 @@ https://www.transtats.bts.gov/Tables.asp?DB_ID=110&DB_Name=Air%20Carrier%20Stati
 * 	Read the rules from text file and create a simple rule engine
 * 	For a given rotation identify if it is valid or not based on the rules. If it is not valid send error explaining the rule failure to the calling component.
 
-4. Review following rules and see if we can add any more rules. We'll keep it simple and add more later. We can use some of these rules in building the Rotation Rule Engine component described in step 3.
+4. Review following rules and see if we can add any more rules. We'll keep it simple and add more later. We can use some of these rules in building the Rotation Rule Engine component described in step 3.(Jugunu/Ashish/Mani)
 * https://github.com/mani001/flight-crew/wiki/Pilot--FAA-rules
 * https://github.com/mani001/flight-crew/wiki/FA-FAA-Rules
 
