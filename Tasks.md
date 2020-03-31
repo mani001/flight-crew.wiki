@@ -4,15 +4,13 @@ https://www.transtats.bts.gov/Tables.asp?DB_ID=110&DB_Name=Air%20Carrier%20Stati
 
 2. Design & Implement Rotation Builder to perform following tasks: (Ashish)
 
-    a. Accept bid month, carrier and create Pilot/FA Rotations
-
-    b. Interact with Rotation Rule Engine to get the rules to build the FA/Pilot Rotations
+* a. Accept bid month, carrier and create Pilot/FA Rotations
+* b. Interact with Rotation Rule Engine to get the rules to build the FA/Pilot Rotations
 
 3. Design & Implement Rotation Rule Engine to perform following tasks: (Jugunu)
 
-	a. Read the rules from text file and create a simple rule engine
-
-	b. For a given rotation identify if it is valid or not based on the rules. If it is not valid send error explaining the rule failure to the calling component.
+* 	a. Read the rules from text file and create a simple rule engine
+* 	b. For a given rotation identify if it is valid or not based on the rules. If it is not valid send error explaining the rule failure to the calling component.
 
 4. Review following rules and see if we can add any more rules. We'll keep it simple and add more later. We can use some of these rules in building the Rotation Rule Engine component described in step 3.
 https://github.com/mani001/flight-crew/wiki/Pilot--FAA-rules
