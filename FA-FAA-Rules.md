@@ -7,7 +7,5 @@
 5. FAs assigned to duty period of more than 14 hours but less than 20 hours must be given rest of at least 12 hours before starting the next duty. The 12 hours rest can be reduced to 10 hours of reduced rest, if the FA is given 14 hours of rest which should begin no later than 24 hours after the beginning of reduced rest period. If an FA is given 10 hours of reduced rest, then that FA can't be assigned to a duty of more than 14 hours for 24 hours after the beginning of the reduced rest.
 
 ***
-Duty Period         Min Rest  Reduced Rest  Rest Period Following Reduced Rest    # of FAs
-
-14 hours or less 
+![](https://cdn.afacwa.org/images/issues/fight-fatigue/FArules-chart.jpg)
 
