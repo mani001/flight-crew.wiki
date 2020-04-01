@@ -8,5 +8,6 @@
 
 ***
 Duty Period         Min Rest  Reduced Rest  Rest Period Following Reduced Rest    # of FAs
+
 14 hours or less 
 
