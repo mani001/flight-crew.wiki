@@ -1,4 +1,4 @@
-# Following list shows FA bases
+# Following list shows FA bases for Delta
 ## True bases
 ATL
 CVG
@@ -12,7 +12,7 @@ SEA
 DTW
 MIA/FLL(covers PBI)
 SFO
-HNL(might be an AFP I can't remember)
+HNL(might be an AFP)
 
 ## AFPs
 TPA
@@ -25,7 +25,7 @@ RDU
 PIT
 PHL
 
-# Following list shows Pilot Bases
+# Following list shows Pilot Bases for Delta
 ATL
 717
 73N
