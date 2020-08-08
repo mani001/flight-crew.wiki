@@ -27,9 +27,15 @@ Following components are used to build the Rotations for a given month, carrier,
  
 Rotation Builder – For a given set of flights, carrier, number of employees, build Pilot and FA Rotations to cover all the flights. Rotation Builder uses Rotation rule engine to build the Rotations. Rotation Builder is pluggable component, that can be changed based on different set of rules.
 
-Rotation Rule Engine – Set of rules used to build the Rotations. Rules are read from a text file.
+Rotation Rule Engine – Set of rules used to build the Rotations.There are two categories of rules, Rotation level rules and Duty level rules.
+###Rotation Level Rules
 1. Rotation must start and end with same crew base
-2. Duty Period report time (brief time)can be 45 minutes domestic, 60 minutes international, 75 minutes international overwater before the flight departure time. Similarly release time (debrief) can be the same minutes after the flight arrival time. 
+####Duty Level Rules
+1. Duty Period report time (brief time)can be 45 minutes domestic, 60 minutes international, 75 minutes international overwater before the flight departure time. Similarly release time (debrief) can be the same minutes after the flight arrival time. 
+2. Minimum and maximum overnight rest between duties in a pairing.
+3. Maximum number of duties in a pairing.
+4. Maximum pairing length in calendar days.
+5. Maximum duty period time in a pairing.
 
 
 Activity Builder – Build various activities for a given month
