@@ -29,7 +29,7 @@ Rotation Builder – For a given set of flights, carrier, number of employees, b
 
 Rotation Rule Engine – Set of rules used to build the Rotations. Rules are read from a text file.
 1. Rotation must start and end with same crew base
-2. Duty Period report time can be 45 minutes domestic, 60 minutes international, 75 minutes international overwater before the flight departure time.
+2. Duty Period report time (brief time)can be 45 minutes domestic, 60 minutes international, 75 minutes international overwater before the flight departure time. Similarly release time (debrief) can be the same minutes after the flight arrival time. 
 
 
 Activity Builder – Build various activities for a given month
