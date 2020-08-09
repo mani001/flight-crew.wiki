@@ -36,6 +36,11 @@ Rotation Rule Engine – Set of rules used to build the Rotations.There are thre
 3. Maximum number of duties in a pairing.
 4. Maximum pairing length in calendar days.
 5. Maximum duty period time in a pairing.
+6. The 8-in-24 rule, which requires a longer overnight rest time (compensatory
+rest) if there are more than 8 hours of flying time in any 24-hour window.
+7. Many more from government, labor union, and airline operational rules.
+
+
 ### Flight Level Rules
 1. Each flight will have minimum and maximum number of FAs based on flight duration
 
