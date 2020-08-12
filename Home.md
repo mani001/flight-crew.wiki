@@ -29,7 +29,7 @@ Rotation Builder – For a given set of flights, carrier, number of employees, b
 
 Rotation Rule Engine – Set of rules used to build the Rotations.There are three categories of rules, Rotation level rules, Duty level rules, and flight level rules.
 ### Rotation Level Rules
-1. Rotation must start and end with same crew base
+1. Rotation must start and end with same crew base, if not add a Layover for night stay and add a flight back to base after the Layover.
 ### Duty Level Rules
 1. Duty Period report time (brief time)can be 45 minutes domestic, 60 minutes international, 75 minutes international overwater before the flight departure time. Similarly release time (debrief) can be the same minutes after the flight arrival time. 
 2. Minimum and maximum overnight rest between duties in a pairing.
@@ -39,7 +39,6 @@ Rotation Rule Engine – Set of rules used to build the Rotations.There are thre
 6. The 8-in-24 rule, which requires a longer overnight rest time (compensatory
 rest) if there are more than 8 hours of flying time in any 24-hour window.
 7. Many more from government, labor union, and airline operational rules.
-
 
 
 ### Flight Level Rules
