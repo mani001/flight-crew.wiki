@@ -32,6 +32,7 @@ Pairing Rule Engine – Set of rules used to build the Pairings.There are three 
 1. Pairing must start and end with same crew base.
 2. If a Pairing doesn't end in the base add deadhead to the base.
 3. FA TAFB (Time Away From Base) is considered
+4. FA minimum pay guarantee is considered
 
 ### Duty Level Rules
 1. Duty Period report time (brief time)can be 45 minutes domestic, 60 minutes international, 75 minutes international overwater before the flight departure time. Similarly release time (debrief) can be the same minutes after the flight arrival time. 
