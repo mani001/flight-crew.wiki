@@ -30,7 +30,7 @@ Pairing Builder – For a given set of flights, carrier, number of employees, bu
 Pairing Rule Engine – Set of rules used to build the Pairings.There are three categories of rules, Pairing level rules, Duty level rules, and flight level rules.
 ### Pairing Level Rules
 1. Pairing must start and end with same crew base.
-2. If a Pairing doesn't end in the base add deadhead to the base.
+2. If a Pairing doesn't end in the base add deadhead to the base or add Layover leg
 3. FA TAFB (Time Away From Base) is considered
 4. FA minimum pay guarantee is considered
 
